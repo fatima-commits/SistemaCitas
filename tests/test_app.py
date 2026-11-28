@@ -2,10 +2,10 @@
 
 Cada prueba arma lo que necesita: su propio repositorio, su app y sus usuarios.
 """
+from app import crear_app
 from Enums import EstadoCuenta
 from Repositorio import RepositorioMemoria
 from Terminal import ResultadoCargo, ServicioTerminalPago
-from app import crear_app
 
 
 class TerminalPrueba(ServicioTerminalPago):

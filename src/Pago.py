@@ -127,7 +127,7 @@ class PagoTarjeta(Pago):
             resultado = futuro.result(timeout=self.LIMITE_SEGUNDOS)
         except TiempoAgotado:
             resultado = ResultadoCargo(aprobado=False)
-        except Exception:  # la terminal falló y se trata como rechazo
+        except (OSError, RuntimeError, ValueError):  # la terminal falló y se trata como rechazo
             resultado = ResultadoCargo(aprobado=False)
         finally:
             pool.shutdown(wait=False)

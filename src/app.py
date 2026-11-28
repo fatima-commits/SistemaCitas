@@ -38,6 +38,8 @@ def crear_app(repositorio=None, servicio_terminal=None):
 
     app.secret_key = os.environ.get("CUENTAMESA_SECRET_KEY", "solo-desarrollo")
     app.permanent_session_lifetime = timedelta(minutes=15)  # RNF-02: 15 min sin actividad
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     app.jinja_loader = DictLoader(PLANTILLAS)
 
     repo = repositorio if repositorio is not None else RepositorioMemoria()
