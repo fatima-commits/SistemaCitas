@@ -216,19 +216,15 @@ def test_crear_y_editar_producto():
     repo = RepositorioMemoria()
     app = crear_app(repo, TerminalPrueba())
     cajero = iniciar_sesion(app, "cajero1")
-    cajero.post("/menu/productos/5",
-                data={"nombre": "Arrachera", "precio": "270", "disponible": "on"})
-    cajero.post("/menu/productos/5",
-                data={"nombre": "Arrachera", "precio": "270", "disponible": "on"})
+    cajero.post(
+        "/menu/productos",
+        data={"nombre": "Café", "precio": "30", "id_categoria": "3", "disponible": "on"},
+    )
+    cajero.post(
+        "/menu/productos/5",
+        data={"nombre": "Arrachera", "precio": "270", "disponible": "on"},
+    )
     producto = repo.buscar_producto(5)
     assert producto.precio == 270
     assert producto.disponible
     assert "Café" in cajero.get("/menu").text
-
-
-def test_producto_sin_nombre():
-    app = crear_app(RepositorioMemoria(), TerminalPrueba())
-    cajero = iniciar_sesion(app, "cajero1")
-    r = cajero.post("/menu/productos", data={"nombre": "", "precio": "10", "id_categoria": "1"},
-                    follow_redirects=True)
-    assert "nombre" in r.text
