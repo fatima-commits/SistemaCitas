@@ -1,11 +1,12 @@
 """Interfaz ServicioTerminalPago (inversión de dependencia hacia el sistema externo)
 y una terminal simulada para poder probar sin banco."""
-import random
+import secrets
 import time
 import uuid
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
+_rng = secrets.SystemRandom()
 
 @dataclass(frozen=True)
 class ResultadoCargo:
@@ -26,7 +27,7 @@ class TerminalSimulada(ServicioTerminalPago):
         self._demora_maxima_seg = demora_maxima_seg
 
     def enviar_cargo(self, monto):
-        time.sleep(random.uniform(0, self._demora_maxima_seg))
-        aprobado = random.random() < self._probabilidad_aprobacion
+        time.sleep(_rng.uniform(0, self._demora_maxima_seg))
+        aprobado = _rng.random() < self._probabilidad_aprobacion
         referencia = f"REF-{uuid.uuid4().hex[:8].upper()}" if aprobado else ""
         return ResultadoCargo(aprobado=aprobado, referencia=referencia)
